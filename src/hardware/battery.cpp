@@ -60,12 +60,13 @@ float batteryVoltage() {
   return (totalMillivolts / static_cast<float>(sampleCount)) * 2.0f / 1000.0f;
 }
 
-// A typical single-cell LiPo under light load, every 5% from empty to full. The voltage is flat
-// through the middle, so a straight line from 3.3 to 4.2 V read 20-30% low there.
-// To be replaced by a table measured on this board with the Battery Test screen.
+// Voltage at every 5% of remaining runtime, from empty to full, measured on this board with the
+// Battery Test screen: runs 12-14 (cells 1-3, ~3.9 h each with the screen on) agreed within
+// 20 mV. 100% is the reading just after unplugging the charger, 0% is where the board shut off;
+// the last 5% falls away fast. Rebuild it from new runs with scripts/battery_table.py.
 uint8_t batteryPercent(float voltage) {
-  constexpr float curve[] = {3.27f, 3.61f, 3.69f, 3.71f, 3.73f, 3.75f, 3.77f, 3.79f, 3.80f, 3.82f, 3.84f,
-                             3.85f, 3.87f, 3.91f, 3.95f, 3.98f, 4.02f, 4.08f, 4.11f, 4.15f, 4.20f};
+  constexpr float curve[] = {2.59f, 3.14f, 3.32f, 3.39f, 3.45f, 3.50f, 3.56f, 3.62f, 3.68f, 3.71f, 3.74f,
+                             3.77f, 3.79f, 3.81f, 3.85f, 3.90f, 3.93f, 3.95f, 3.97f, 3.99f, 4.05f};
   constexpr uint8_t points = sizeof(curve) / sizeof(curve[0]);
   if (voltage <= curve[0]) return 0;
   if (voltage >= curve[points - 1]) return 100;

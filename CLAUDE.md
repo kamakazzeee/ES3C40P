@@ -111,9 +111,12 @@ Wi-Fi, Battery Test and Battery Curves screens, a startup chime, and 5-minute se
   a battery 0.00-0.04). `batteryConnected()` tests that every 10 s (64 ms of samples) and needs two
   agreeing checks to change. The voltage rises when the load drops (backlight off), so the header
   uses `smoothedBatteryVoltage()` (1-minute average) and skips readings while the backlight is off.
-- `batteryPercent()` uses a generic LiPo table until one measured on this board replaces it.
-  Battery Test logs every 10 s to `/battery/run_<n>.csv` (cell number in the first line, `# stopped`
-  at the end if STOP was used; up to 10 runs, oldest deleted); only runs that ran flat give a curve.
+- `batteryPercent()` uses a table measured on this board (runs 12-14, cells 1-3, ~3.9 h with the
+  screen on; the board ran until ~2.5 V). Battery Test logs every 10 s to `/battery/run_<n>.csv`
+  (cell number in the first line, `# stopped` at the end if STOP was used; up to 10 runs, oldest
+  deleted); only runs that ran flat give a curve. `scripts/battery_table.py run_*.csv` turns runs
+  into a new table. Without a card reader, a temporary boot-time dump of `/battery` over serial
+  works (~70 KB for 10 runs).
 
 ## Conventions
 
